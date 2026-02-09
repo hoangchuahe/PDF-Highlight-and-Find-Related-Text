@@ -1,0 +1,428 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+  'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f5f5f5;
+}
+
+.app-header {
+  background-color: #2c3e50;
+  color: white;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.app-header h1 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.file-upload {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.file-upload button {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.3s;
+}
+
+.file-upload button:hover {
+  background-color: #2980b9;
+}
+
+.file-name {
+  font-size: 0.9rem;
+  color: #ecf0f1;
+}
+
+.main-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.side-panel {
+  width: 300px;
+  background-color: white;
+  padding: 1.5rem;
+  overflow-y: auto;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.side-panel h2 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: #2c3e50;
+}
+
+.highlights-list,
+.results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.highlight-item,
+.result-item {
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  background-color: #fafafa;
+  transition: all 0.3s;
+}
+
+.highlight-item:hover,
+.result-item:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.highlight-item.active {
+  border-color: #3498db;
+  background-color: #ebf5fb;
+}
+
+.highlight-header,
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.page-badge {
+  background-color: #3498db;
+  color: white;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.confidence-badge {
+  background-color: #2ecc71;
+  color: white;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  font-size: 1.5rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.3s;
+}
+
+.remove-btn:hover {
+  background-color: #ffebee;
+}
+
+.highlight-text,
+.result-snippet {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: #555;
+  margin: 0.5rem 0;
+}
+
+.find-related-btn,
+.jump-btn {
+  width: 100%;
+  padding: 0.5rem;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background-color 0.3s;
+  margin-top: 0.5rem;
+}
+
+.find-related-btn:hover,
+.jump-btn:hover {
+  background-color: #2980b9;
+}
+
+.find-related-btn:disabled {
+  background-color: #95a5a6;
+  cursor: not-allowed;
+}
+
+.pdf-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #ecf0f1;
+  overflow: hidden;
+}
+
+.pdf-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.pdf-controls button {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.3s;
+}
+
+.pdf-controls button:hover:not(:disabled) {
+  background-color: #2980b9;
+}
+
+.pdf-controls button:disabled {
+  background-color: #95a5a6;
+  cursor: not-allowed;
+}
+
+.page-info {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.pdf-viewer {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem;
+  position: relative;
+}
+
+.react-pdf__Document {
+  display: flex;
+  justify-content: center;
+}
+
+.react-pdf__Page {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  background-color: white;
+}
+
+.react-pdf__Page.jump-animation {
+  animation: pulse 1s ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(52, 152, 219, 0.8);
+  }
+}
+
+.jump-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(52, 152, 219, 0.95);
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  max-width: 400px;
+  animation: fadeInOut 3s ease-in-out;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+@keyframes fadeInOut {
+  0%, 100% {
+    opacity: 0;
+  }
+  10%, 90% {
+    opacity: 1;
+  }
+}
+
+.jump-box p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.jump-box small {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.selection-toolbar {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  z-index: 1000;
+  max-width: 600px;
+}
+
+.selection-toolbar p {
+  flex: 1;
+  margin: 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.selection-toolbar button {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background-color 0.3s;
+}
+
+.selection-toolbar button:last-child {
+  background-color: #95a5a6;
+}
+
+.selection-toolbar button:hover {
+  background-color: #2980b9;
+}
+
+.selection-toolbar button:last-child:hover {
+  background-color: #7f8c8d;
+}
+
+.empty-state {
+  text-align: center;
+  color: #7f8c8d;
+  font-size: 0.9rem;
+  padding: 2rem 1rem;
+}
+
+.empty-state-large {
+  text-align: center;
+  color: #7f8c8d;
+  padding: 4rem 2rem;
+}
+
+.empty-state-large h2 {
+  color: #95a5a6;
+  margin-bottom: 0.5rem;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.spinner {
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #3498db;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading {
+  text-align: center;
+  padding: 2rem;
+  color: #7f8c8d;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .main-container {
+    flex-direction: column;
+  }
+
+  .side-panel {
+    width: 100%;
+    max-height: 300px;
+  }
+
+  .pdf-container {
+    min-height: 500px;
+  }
+}
+
+/* PDF text layer highlights */
+.textLayer mark.pdf-highlight {
+  background-color: rgba(255, 235, 59, 0.4);
+  color: transparent;
+  padding: 2px 0;
+  border-radius: 2px;
+}
+
+.textLayer mark.pdf-jump-highlight {
+  background-color: rgba(76, 175, 80, 0.5);
+  color: transparent;
+  padding: 2px 0;
+  border-radius: 2px;
+  animation: jumpHighlightPulse 1.5s ease-in-out 2;
+}
+
+@keyframes jumpHighlightPulse {
+  0%, 100% {
+    background-color: rgba(76, 175, 80, 0.5);
+  }
+  50% {
+    background-color: rgba(76, 175, 80, 0.9);
+  }
+}
